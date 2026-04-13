@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/skills/positive-reply/**)",
+      "WebFetch(domain:developer.instantly.ai)",
+      "WebSearch",
+      "WebFetch(domain:instantly.ai)",
+      "Bash(pwd)",
+      "Bash(ls)",
+      "Bash(ls *)",
+      "Bash(find *)",
+      "Bash(rg *)",
+      "Bash(cat *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git branch*)",
+      "Bash(git rev-parse *)",
+      "WebFetch(domain:docs.anthropic.com)",
+      "WebFetch(domain:code.claude.com)",
+      "WebFetch(domain:platform.openai.com)",
+      "WebFetch(domain:openai.com)"
+    ],
+    "ask": [
+      "Bash(git push *)"
+    ],
+    "deny": [
+      "Read(//**/.env)",
+      "Read(//**/.env.*)",
+      "Read(//**/secrets/**)",
+      "Read(//**/*.pem)",
+      "Read(//**/*.key)"
+    ]
+  },
+  "effortLevel": "high",
+  "cleanupPeriodDays": 20,
+  "respectGitignore": true,
+  "env": {
+    "CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD": "1"
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline/statusline.sh",
+    "padding": 0
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/session-start-context.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(*)",
+            "command": "~/.claude/hooks/block-dangerous-bash.sh",
+            "timeout": 5,
+            "statusMessage": "Checking command safety"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "adversarial-reviewer|browser-e2e-tester|api-doc-researcher",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/subagent-start-context.sh",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "cwd": "/Users/example/work/app",
+  "session_id": "abc123",
+  "model": {
+    "id": "claude-opus-4-6",
+    "display_name": "Opus"
+  },
+  "workspace": {
+    "current_dir": "/Users/example/work/app",
+    "project_dir": "/Users/example/work/app",
+    "added_dirs": []
+  },
+  "version": "2.1.90",
+  "output_style": {
+    "name": "default"
+  },
+  "cost": {
+    "total_cost_usd": 0.01234,
+    "total_duration_ms": 45000,
+    "total_api_duration_ms": 2300,
+    "total_lines_added": 156,
+    "total_lines_removed": 23
+  }
+}

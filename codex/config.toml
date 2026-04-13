@@ -1,0 +1,13 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+
+model = "gpt-5.4"
+model_reasoning_effort = "xhigh"
+project_doc_fallback_filenames = ["CLAUDE.md", "CLAUDE.local.md", ".agents.md"]
+project_doc_max_bytes = 65536
+
+[agents]
+max_threads = 6
+max_depth = 1
+
+[plugins."notion@openai-curated"]
+enabled = true
